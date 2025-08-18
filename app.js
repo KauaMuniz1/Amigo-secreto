@@ -10,7 +10,23 @@ function adicionarAmigo(){
       }
       else{
             nomes.push(amigo);
+            atualizarListaAmigos();
       }
+      
       document.getElementById('amigo').value = '';
+
+}
+
+function atualizarListaAmigos(){
+      let listaAmigos = document.getElementById('listaAmigos');
+
+      listaAmigos.innerHTML = '';
+
+      for(let i = 0; i <nomes.length; i++){
+            const item = document.createElement("li");
+            item.textContent = nomes[i];
+            listaAmigos.appendChild(item);
+      }
+
 
 }
